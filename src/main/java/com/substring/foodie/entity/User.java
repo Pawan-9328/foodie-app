@@ -16,7 +16,11 @@ public class User {
 
     @Id
     private String id;
-    private String name;
+
+    @Column(unique = true, nullable = false)
+    private String name;  
+
+    @Column(unique = true, nullable = false)
     private String email;
     private String address;
     private String password;
