@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +32,9 @@ public class User {
     private Role role; // ADMIN , CUSTOMER , DELIVERY_BOY
 
     private boolean isAvailable=true; //applicable for deliver boy
+
+
+    private LocalDate createdDate;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL , fetch = FetchType.EAGER)
     private List<Restaurant> restaurants = new ArrayList<>();
